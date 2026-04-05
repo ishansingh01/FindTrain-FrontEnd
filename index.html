@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailSearch — First Class Train Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- ── BRAND HEADER ── -->
+    <div class="top-band">
+      <div class="brand">
+        <div class="brand-emblem">🚂</div>
+        <div class="brand-name">RailSearch</div>
+        <div class="brand-tagline">Journey with distinction</div>
+      </div>
+    </div>
+
+    <!-- ── SEARCH TICKET CARD ── -->
+    <div class="ticket-card">
+
+      <!-- Emerald header -->
+      <div class="card-head">
+        <div class="card-head-bottom-left"></div>
+        <div class="card-head-bottom-right"></div>
+        <div class="card-head-inner">
+          <div class="section-eyebrow">◆ Indian Railways · Live Search</div>
+          <h1 class="card-title">Find Your <em>Train</em></h1>
+        </div>
+      </div>
+
+      <!-- Ticket tear -->
+      <div class="perforation">
+        <div class="perf-line"></div>
+      </div>
+
+      <!-- Form body -->
+      <div class="card-body">
+
+        <div class="station-row">
+
+          <!-- From -->
+          <div class="field-group">
+            <span class="field-label">◈ Departure Station</span>
+            <div class="field-wrap">
+              <input class="station-input" type="text" id="sourceCode" placeholder="NDLS" maxlength="10"
+                autocomplete="off" spellcheck="false">
+              <div class="field-underline"></div>
+            </div>
+          </div>
+
+          <!-- Swap -->
+          <div class="swap-center">
+            <button class="swap-btn" id="swapBtn" title="Swap stations" aria-label="Swap stations">
+              ⇄
+            </button>
+          </div>
+
+          <!-- To -->
+          <div class="field-group">
+            <span class="field-label">◈ Arrival Station</span>
+            <div class="field-wrap">
+              <input class="station-input" type="text" id="destCode" placeholder="CST" maxlength="10" autocomplete="off"
+                spellcheck="false">
+              <div class="field-underline"></div>
+            </div>
+          </div>
+
+        </div><!-- /station-row -->
+
+        <!-- Error -->
+        <div class="error-box" id="errorBox">
+          <span>⚠</span>
+          <span id="errorMsg">Something went wrong. Please try again.</span>
+        </div>
+
+        <!-- Search button -->
+        <button class="search-btn" id="searchBtn">
+          <span>Search Trains</span>
+          <div class="btn-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </div>
+        </button>
+
+      </div><!-- /card-body -->
+    </div><!-- /ticket-card -->
+
+    <!-- ── LOADER ── -->
+    <div class="loader" id="loader">
+      <div class="loader-engine">
+        <div class="track-bg"></div>
+        <div class="train-emoji">🚄</div>
+      </div>
+      <div class="loader-text">Searching across the rail network…</div>
+    </div>
+
+    <!-- ── DECO DIVIDER (shown with results) ── -->
+    <div class="deco-divider" id="decoDivider" style="display:none;">
+      <div class="deco-diamond-sm"></div>
+      <div class="deco-diamond"></div>
+      <div class="deco-diamond-sm"></div>
+    </div>
+
+    <!-- ── RESULTS SECTION ── -->
+    <div class="results-section">
+
+      <div class="results-meta" id="resultsMeta">
+        <div class="results-heading">Available Trains</div>
+        <div class="results-badge" id="resultsBadge">0 trains</div>
+      </div>
+
+      <div id="resultsContainer"></div>
+
+      <!-- No results -->
+      <div class="no-results" id="noResults">
+        <div class="no-results-icon">🔍</div>
+        <h3>No Trains Found</h3>
+        <p>No trains operate on this route. Please check the station codes.</p>
+      </div>
+
+    </div>
+
+    <div class="footer-note">Connecting India, one journey at a time</div>
+
+  </div><!-- /page -->
+
+  <script src="app.js"></script>
+</body>
+
+</html>
